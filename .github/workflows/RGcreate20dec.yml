@@ -1,9 +1,9 @@
-name: Terraform Azure Vnet
+name: Terraform Azure Resource Group 30dec
 
 on:
   workflow_dispatch:
    inputs:
-      resource_group_name:
+      rg_name:
         description: "Enter the Azure Resource Group name"
         required: true
         type: string
@@ -11,9 +11,14 @@ on:
       location:
         description: "Enter the Azure location"
         required: true
-        default: "Central India"
+        default: "Central US"
         type: string
 
+  push:
+    branches:
+      - main
+    paths:
+      - "Terraform/**"
 
   push:
     branches:
@@ -27,15 +32,15 @@ permissions:
 
 jobs:
 
-  terraform:
+      terraform:
 
     runs-on: ubuntu-latest
 
     defaults:
       run:
-        working-directory: tf-lab4
+        working-directory: tf-lab8
 
-    steps:
+     steps:
 
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -58,16 +63,16 @@ jobs:
 
       - name: Terraform Validate
         run: terraform validate
-
+    
       - name: Terraform Plan
         run: |
-          terraform plan \
+           terraform plan \
             -var="subscription_id=${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
-            -var="resource_group_name=${{ inputs.resource_group_name }}" \
+            -var="resource_group_name=${{ inputs.rg_name }}" \
             -var="location=${{ inputs.location }}" \
-            -var="nsg_name=${{ inputs.nsg_name}}" \
-            -var="vnet_name=${{inputs.vnet_name}}" \
             -out=tfplan
 
       - name: Terraform Apply
         run: terraform apply -auto-approve tfplan
+
+
