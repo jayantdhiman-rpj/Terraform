@@ -20,19 +20,14 @@ on:
     paths:
       - "Terraform/**"
 
-  push:
-    branches:
-      - main
-    paths:
-      - "Terraform/**"
-
+ 
 permissions:
   id-token: write
   contents: read
 
 jobs:
 
-      terraform:
+    terraform:
 
     runs-on: ubuntu-latest
 
