@@ -24,9 +24,9 @@ jobs:
 
     terraform:
 
-    runs-on: ubuntu-latest
+     runs-on: ubuntu-latest
 
-    defaults:
+     defaults:
       run:
         working-directory: tf-lab8
 
@@ -63,6 +63,6 @@ jobs:
             -out=tfplan
 
      - name: Terraform Apply
-        run: terraform apply -auto-approve tfplan
+       run: terraform apply -auto-approve tfplan
 
 
