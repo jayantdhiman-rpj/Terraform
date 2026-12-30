@@ -3,7 +3,7 @@ name: Terraform Azure Vnet
 on:
   workflow_dispatch:
    inputs:
-      resource_group_name:
+      RG_NAME:
         description: "Enter the Azure Resource Group name"
         required: true
         type: string
