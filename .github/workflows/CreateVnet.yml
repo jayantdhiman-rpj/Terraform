@@ -23,7 +23,7 @@ on:
         description: "Enter Vnet name"
         required: true
         type: string
-        
+
 
 
   push:
@@ -74,7 +74,7 @@ jobs:
         run: |
           terraform plan \
             -var="subscription_id=${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
-            -var="resource_group_name=${{ inputs.resource_group_name }}" \
+            -var="resource_group_name=${{ inputs.RG_NAME }}" \
             -var="location=${{ inputs.location }}" \
             -var="nsg_name=${{ inputs.nsg_name}}" \
             -var="vnet_name=${{inputs.vnet_name}}" \
