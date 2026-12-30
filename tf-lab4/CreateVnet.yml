@@ -1,4 +1,4 @@
-ame: Terraform Azure Vnet
+name: Terraform Azure Vnet
 
 on:
   workflow_dispatch:
