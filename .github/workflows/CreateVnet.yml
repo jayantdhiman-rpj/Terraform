@@ -14,6 +14,17 @@ on:
         default: "Central India"
         type: string
 
+      nsg_name:
+        description: "Enter the NSG name"
+        required: true
+        type: string
+      
+      vnet_name:
+        description: "Enter Vnet name"
+        required: true
+        type: string
+        
+
 
   push:
     branches:

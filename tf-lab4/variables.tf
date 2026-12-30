@@ -1,20 +1,20 @@
 variable "RG_NAME" {
-    type = string
+  type = string
 }
 
 variable "location" {
-    type = string
+  type = string
 }
 
 variable "nsg_name" {
-    type = string
+  type = string
 }
 
 variable "vnet_name" {
-    type = string
+  type = string
 }
 
 variable "subscription_id" {
-    type = string
-  
+  type = string
+
 }
