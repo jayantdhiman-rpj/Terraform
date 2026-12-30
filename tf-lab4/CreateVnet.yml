@@ -1,4 +1,4 @@
-ame: Terraform Azure Resource Group
+ame: Terraform Azure Vnet
 
 on:
   workflow_dispatch:
