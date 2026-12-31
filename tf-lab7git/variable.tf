@@ -2,7 +2,7 @@ variable "machname" {
   type = string
 }
 
-variable "subscription_id" {
+variable "subscription-id" {
   type = string
 
 }
