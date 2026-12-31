@@ -21,14 +21,14 @@ resource "azurerm_resource_group" "RG" {
 
 resource "azurerm_network_security_group" "NSG" {
   name                = var.nsg_name
-  location            = resource.azurerm_resource_group.RG.location
-  resource_group_name = resource.azurerm_resource_group.RG.name
+  location            = azurerm_resource_group.RG.location
+  resource_group_name = azurerm_resource_group.RG.name
 }
 
 resource "azurerm_virtual_network" "VNET" {
   name                = var.vnet_name
-  location            = resource.azurerm_resource_group.RG.location
-  resource_group_name = resource.azurerm_resource_group.RG.name
+  location            = azurerm_resource_group.RG.location
+  resource_group_name = azurerm_resource_group.RG.name
   address_space       = ["10.0.0.0/16"]
   dns_servers         = ["10.0.0.4", "10.0.0.5"]
 
