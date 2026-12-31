@@ -94,6 +94,7 @@ resource "azurerm_linux_virtual_machine" "name" {
   admin_password = "NGpassword@123"
   network_interface_ids = [azurerm_network_interface.nic.id]
   
+  
 
 
   os_disk {
