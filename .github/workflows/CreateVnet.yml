@@ -24,7 +24,12 @@ on:
         required: true
         type: string
       
-      
+      subscription_id: 
+        description: "enter subscriptionID"
+        required: true
+        type: string
+        default: c3c9975c-3c0f-4f5e-bca7-be7c87473ef3
+          
 
 
 
@@ -80,6 +85,7 @@ jobs:
             -var="location=${{ inputs.location }}" \
             -var="nsg_name=${{ inputs.nsg_name}}" \
             -var="vnet_name=${{inputs.vnet_name}}" \
+            -var="subscription_id=${{inputs.subscription_id}}" \
             -out=tfplan
 
       - name: Terraform Apply
