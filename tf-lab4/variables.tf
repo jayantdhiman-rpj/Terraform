@@ -14,7 +14,7 @@ variable "vnet_name" {
   type = string
 }
 
-variable "subscription_id" {
+variable "subscription-id" {
   type = string
 
 }
