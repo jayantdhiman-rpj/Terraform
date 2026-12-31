@@ -50,7 +50,7 @@ jobs:
 
       - name: Terraform Plan
         run: |
-          -var="subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           -var="machname: ${{inputs.machname}}" \
           -out=tfplan
         
