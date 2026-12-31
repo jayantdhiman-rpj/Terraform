@@ -50,8 +50,6 @@ jobs:
 
       - name: Terraform Plan
         run: |
-          TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} \
-          TF_VAR_ssh_public_key: ${{ secrets.SSH_PUBLIC_KEY }} \
           -var="subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
           -var="machname: ${{inputs.machname}}" \
           -out=tfplan
