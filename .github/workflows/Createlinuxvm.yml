@@ -51,7 +51,7 @@ jobs:
          terraform plan \
           -var="subscription_id=${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
           -var="machname=${{ inputs.machname }}" \
-          run: terraform plan -out=tfplan
+          -out=tfplan
         
 
       - name: Terraform Apply
