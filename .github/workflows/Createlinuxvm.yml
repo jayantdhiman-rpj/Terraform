@@ -49,11 +49,11 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: |
-          terraform plan \
-          -var="subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
-          -var="machname: ${{inputs.machname}}" \
-          -out=tfplan
+        env:
+          
+          TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          TF_VAR_machname: ${{ inputs.machname }}
+          run: terraform plan -out=tfplan
         
 
       - name: Terraform Apply
